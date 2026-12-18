@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_q1_q3_freq_profiles",
+  "source_file": "final (1).sas",
+  "source_blob_sha": "128e7c341d9d3d54cf7885d9f30cfc5ae06a230c",
+  "source_commit": "315de6c0f3d5187e58e5fbfbe348c980ee383eeb",
+  "notes": "Q1-Q3: PROC FREQ profiles of current smokers, e-cigarette and smokeless users. Author's statements unchanged; a made-up 90-row TRAIN data step replaces the web-hosted NATS import and split."
+}

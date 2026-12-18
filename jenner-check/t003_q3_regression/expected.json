@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T04:14:55.137731Z",
+  "_captured_run_id": "r_19a5f4a7609e48cbb7ba2533f8a55462",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TRAIN has 90 observations and 27 variables.",
+    "NOTE: There were 90 observations read from the data set WORK.TRAIN.",
+    "NOTE: The data set WORK.TRAIN_DATA has 90 observations and 27 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,55 @@
+                                                   The Jenner System               04:14 Friday, December 18, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: SMOKPERDAY                                             
+
+                                  Number of Observations Read                       90
+                                  Number of Observations Used                       80
+                                  Number of Observations with Missing Values        10
+
+                                                  Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares     Square   F Value    Pr > F
+                          ---------------  --------  ----------  ---------  --------  --------
+                          Model                  19  1826.08157   96.10956      0.89    0.5956
+                          Error                  60  6476.71843  107.94531                    
+                          Corrected Total        79  8302.80000                               
+
+                               Root MSE            10.38967    R-Square            0.2199
+                               Dependent Mean      10.80000    Adj R-Sq           -0.0271
+                               Coeff Var           96.20068
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+MARITAL2_6 = Intercept - MARITAL2_1 - MARITAL2_2 - MARITAL2_3 - MARITAL2_4 - MARITAL2_5                                                                                                
+
+                                                  Parameter Estimates                      
+
+                                                    Parameter  Standard                    
+                             Variable           DF   Estimate     Error   t Value  Pr > |t|
+                             -----------  --------  ---------  --------  --------  --------
+                             Intercept           B   17.32884   5.60797      3.09    0.0030
+                             GENHEALTH_1         1   -4.79491   3.98099     -1.20    0.2331
+                             GENHEALTH_2         1   -3.11418   3.94796     -0.79    0.4333
+                             GENHEALTH_3         1   -1.36804   4.59832     -0.30    0.7671
+                             GENHEALTH_4         1   -1.04963   4.58034     -0.23    0.8195
+                             QUITCIGS            1    0.80281   2.98674      0.27    0.7890
+                             MARITAL2_1          B   -0.94213   4.54271     -0.21    0.8364
+                             MARITAL2_2          B  -10.01483   5.60717     -1.79    0.0791
+                             MARITAL2_3          B   -4.29114   4.02982     -1.06    0.2912
+                             MARITAL2_4          B   -1.65181   4.55343     -0.36    0.7181
+                             MARITAL2_5          B    5.92504   4.88075      1.21    0.2295
+                             MARITAL2_6          0          0         .         .         .
+                             RACEMULTI1          1   -1.02422   2.54903     -0.40    0.6893
+                             RACEMULTI2          1   -2.23770   2.74927     -0.81    0.4189
+                             RACEMULTI3          1   -2.59148   2.84985     -0.91    0.3668
+                             RACEMULTI4          1    1.85420   3.20275      0.58    0.5648
+                             RACEMULTI5          1   -2.62662   3.34612     -0.78    0.4356
+                             GENDER              1    3.85910   2.77375      1.39    0.1693
+                             EMPLOY2             1   -2.36313   2.61315     -0.90    0.3694
+                             HARMCIG_1           1   -2.28511   3.70386     -0.62    0.5396
+                             HARMCIG_2           1   -2.28501   3.46253     -0.66    0.5118
+
