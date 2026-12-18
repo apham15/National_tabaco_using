@@ -1,0 +1,256 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data TRAIN;
+4              input STATEFIPS $ SMOKSTATUS2_R SMOKSTATUS_R RACEETHNIC GENDER AGEGRP_R EDUCA2_R CECIG CSMKLS COSTPACK2_R CIGBRAND HARMCIG QUITCOM QUITCIGS AGE INCOME2 SMOKPERDAY GENHEALTH MARITAL2 RACEMULTI1 RACEMULTI2 RACEMULTI3 RACEMULTI4 RACEMULTI5 EMPLOY2 SMOKNOW SMOKTYPE;
+5              datalines;
+96         ;
+97         run;
+
+NOTE: The data set WORK.TRAIN has 90 observations and 27 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+98
+99         /*Formats used in analysis*/
+100        Proc Format;
+101        	value AGEGR
+102        	1="18-24"
+103        	2="25-34"
+104        	3="35-44"
+105        	4="45-54"
+106        	5="55-64"
+107        	6="65+"
+108        	7="Unknown";
+109
+110        	value RACEET
+111        	1="White only, non-Hispanic"
+112        	2="Black  only, non-Hispanic"
+113        	3="Asian  only, non-Hispanic"
+114        	4="Native Hawaiian or Other PI only, non-Hispanic"
+115        	5="American Indian or Alaska Native only, non-Hispanic"
+116        	6="Other race only, non-Hispanic" 7="Multi-racial, non-Hispanic" 8="Hispanic"
+117        	9="Unknown";
+118
+119        	value GEN
+120        	1="MALE"
+121        	2="FEMALE";
+122
+123        	value EDUC
+124        	1="Less than high school diploma"
+125        	2="High School diploma or equivalent"
+126        	3="Some college or less than Bachelor degree"
+127        	4="Bachelor degree"
+128        	5="Postgraduate degree"
+129        	7="Unknown";
+130
+131        	value $STAT
+132        	"AK"="Alaska"
+133        	"AL"="Alabama"
+134        	"AR"="Arkansas"
+135        	"AZ"="Arizona"
+136        	"CA"="California"
+137        	"CO"="Colorado"
+138        	"CT"="Connecticut"
+139        	"DC"="District of Columbia"
+140        	"DE"="Delaware"
+141        	"FL"="Florida"
+142        	"GA"="Georgia"
+143        	"HI"="Hawaii"
+144        	"IA"="Iowa"
+145        	"ID"="Idaho"
+146        	"IL"="Illinois"
+147        	"IN"="Indiana"
+148        	"KS"="Kansas"
+149        	"KY"="Kentucky"
+150        	"LA"="Louisiana"
+151        	"MA"="Massachusetts"
+152        	"MD"="Maryland"
+153        	"ME"="Maine"
+154        	"MI"="Michigan"
+155        	"MN"="Minnesota"
+156        	"MO"="Missouri"
+157        	"MS"="Mississippi"
+158        	"MT"="Montana"
+159        	"NC"="North Carolina"
+160        	"ND"="North Dakota"
+161        	"NE"="Nebraska"
+162        	"NH"="New Hampshire"
+163        	"NJ"="New Jersey"
+164        	"NM"="New Mexico"
+165        	"NV"="Nevada"
+166        	"NY"="New York"
+167        	"OH"="Ohio"
+168        	"OK"="Oklahoma"
+169        	"OR"="Oregon"
+170        	"PA"="Pennsylvania"
+171        	"RI"="Rhode Island"
+172        	"SC"="South Carolina"
+173        	"SD"="South Dakota"
+174        	"TN"="Tennessee"
+175        	"TX"="Texas"
+176        	"UT"="Utah"
+177        	"VA"="Virginia"
+178        	"VT"="Vermont"
+179        	"WA"="Washington"
+180        	"WI"="Wisconsin"
+181        	"WV"="West Virginia"
+182        	"WY"="Wyoming";
+183
+184        	value CIG_BRAND
+185        	1="BASIC (BRANDED DISCOUNT)"
+186        	2="CAMEL"
+187        	3="DORAL (BRANDED DISCOUNT)"
+188        	4="KOOL" 5="MARLBORO GOLD"
+189        	6="MARLBORO MENTHOL"
+190        	7="MARLBORO RED"
+191        	8="MARLBORO (OTHER)"
+192        	9="NEWPORT BOX"
+193        	10="NEWPORT MENTHOL BLUE"
+194        	11="NEWPORT MENTHOL GOLD"
+195        	12="NEWPORT (OTHER)"
+196        	13="PALL MALL"
+197        	14="SALEM"
+198        	15="VIRGINIA SLIMS"
+199        	16="WINSTON"
+200        	66="DID NOT BUY ONE BRAND MOST OFTEN DURING THE PAST 30 DAYS"
+201        	88="DID NOT BUY ANY CIGARETTE DURING THE PAST 30 DAYS"
+202        	96="OTHER (SPECIFY)";
+203
+204        	value HARM
+205        	1="Not harmful"
+206        	2="Harmful"
+207        	3="Very harmful";
+208        run;
+NOTE: Format AGEGR has been output.
+NOTE: Format RACEET has been output.
+NOTE: Format GEN has been output.
+NOTE: Format EDUC has been output.
+NOTE: Format $STAT has been output.
+NOTE: Format CIG_BRAND has been output.
+NOTE: Format HARM has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+209
+210        Run;
+211
+212        /*Question 1*/
+213        /*Data cleanning*/
+214        Data Train_Data ;
+215        	Set TRAIN ;
+216           		If AGE < 0 then AGE = . ;
+217           		If SMOKPERDAY < 0 then SMOKPERDAY = . ;
+218           		If SMOKPERDAY = 666 then SMOKPERDAY = 0 ;
+219        		If GENDER < 0 then GENDER = . ;
+220        		If AGEGRP_R < 0 then AGEGRP_R = . ;
+221        		If Index(STATEFIPS,"-") > 0 Then STATEFIPS = "" ;
+222        		If CIGBRAND < 0 Then CIGBRAND = . ;
+223        		If INCOME2 < 0 Then INCOME2 = . ;
+224        		If QUITCIGS< 0 Then QUITCIGS = . ;
+225        		If COSTPACK2_R < 0 Then COSTPACK2_R = . ;
+226        Run ;
+
+NOTE: There were 90 observations read from the data set WORK.TRAIN.
+NOTE: The data set WORK.TRAIN_DATA has 90 observations and 27 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+227
+228        /*Creating dummy variables where needed and do data cleanning for variables intent to use for regression*/
+229        Data Train_Data2; set Train_Data;
+230        Age_Square=AGE*AGE;
+231
+232        If GENHEALTH < 0 Then GENHEALTH=.; /*GENHEALTH - create binary dummy variables*/
+233        If GENHEALTH ^=. Then do;
+234        	GENHEALTH_1=0; If GENHEALTH=1 Then GENHEALTH_1=1;
+235        	GENHEALTH_2=0; If GENHEALTH=2 Then GENHEALTH_2=1;
+236        	GENHEALTH_3=0; If GENHEALTH=3 Then GENHEALTH_3=1;
+237        	GENHEALTH_4=0; If GENHEALTH=4 Then GENHEALTH_4=1;
+238        	End;
+239
+240        If QUITCIGS=2 Then QUITCIGS=0; /*QUITCIGS - make binary*/
+241
+242        If MARITAL2 < 0 Then MARITAL2=.; /*MARITAL2 - create binary dummy variables*/
+243        If MARITAL2 ^=. Then do;
+244        	MARITAL2_1 = 0 ; If MARITAL2 = 1 Then MARITAL2_1 = 1 ;
+245        	MARITAL2_2 = 0 ; If MARITAL2 = 2 Then MARITAL2_2 = 1 ;
+246        	MARITAL2_3 = 0 ; If MARITAL2 = 3 Then MARITAL2_3 = 1 ;
+247        	MARITAL2_4 = 0 ; If MARITAL2 = 4 Then MARITAL2_4 = 1 ;
+248        	MARITAL2_5 = 0 ; If MARITAL2 = 5 Then MARITAL2_5 = 1 ;
+249        	MARITAL2_6 = 0 ; If MARITAL2 = 6 Then MARITAL2_6 = 1 ;
+250        	End;
+251
+252        	If RACEMULTI1 < 0 Then RACEMULTI1 = . ; /*Race variables (RACEMULTI1 - RACEMULTI5  RACEMULTI6 to compare ) - Make binary*/
+253        	If RACEMULTI2 < 0 Then RACEMULTI2 = . ;
+254        	If RACEMULTI3 < 0 Then RACEMULTI3 = . ;
+255        	If RACEMULTI4 < 0 Then RACEMULTI4 = . ;
+256        	If RACEMULTI5 < 0 Then RACEMULTI5 = . ;
+257        	If RACEMULTI1 = 2 Then RACEMULTI1 = 0 ;
+258        	If RACEMULTI2 = 2 Then RACEMULTI2 = 0 ;
+259        	If RACEMULTI3 = 2 Then RACEMULTI3 = 0 ;
+260        	If RACEMULTI4 = 2 Then RACEMULTI4 = 0 ;
+261        	If RACEMULTI5 = 2 Then RACEMULTI5 = 0 ;
+262
+263        	If GENDER = 2 Then GENDER = 0 ; /*GENDER - Make binary*/
+264
+265        	If EMPLOY2 < 0 Then EMPLOY2 = . ; /*EMPLOY2 - Make binary*/
+266            If EMPLOY2 = 2 Then EMPLOY2 = 0 ;
+267
+268        	If HARMCIG < 0 Then HARMCIG = . ; /*HARMCIG - create binary dummy variables */
+269        	If HARMCIG ^= . Then do ;
+270        		HARMCIG_1 = 0 ; If HARMCIG = 2 Then HARMCIG_1 = 1 ;
+271        		HARMCIG_2 = 0 ; If HARMCIG = 3 Then HARMCIG_2 = 1 ;
+272        	End ;
+273
+274        Run ;
+
+NOTE: There were 90 observations read from the data set WORK.TRAIN_DATA.
+NOTE: The data set WORK.TRAIN_DATA2 has 90 observations and 40 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+275
+276        /*Creating scatter plots to examine relationship with the non binary variable*/
+277        ods graphics on/ antialias=on antialiasmax=240800;
+NOTE: ODS Graphics is ON (format=SVG).
+278        Proc sgscatter data = Train_Data;
+279        	Plot SMOKPERDAY*(AGE) ;
+280        Run ;
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.10 seconds
+      
+
+281        ods graphics off;
+NOTE: ODS Graphics is OFF.
+282
+283        /*Explaination*/
+284        /*According to the statistic analysis and graph: AGE can be used as nonlinear variable.*/
+285
+286        %Let indep_var =  GENHEALTH_1 GENHEALTH_2 GENHEALTH_3 GENHEALTH_4 QUITCIGS
+287        				  MARITAL2_1  MARITAL2_2  MARITAL2_3  MARITAL2_4  MARITAL2_5 MARITAL2_6
+288        				  RACEMULTI1 RACEMULTI2 RACEMULTI3 RACEMULTI4 RACEMULTI5 GENDER
+289        				  EMPLOY2 HARMCIG_1 HARMCIG_2 ;
+290
+291        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+292        proc reg data=Train_Data2 plots(maxpoints=none) ;
+293        	model SMOKPERDAY = &indep_var                            	;   output out=reg1  p=y1 ;
+294
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   MARITAL2_6 = Intercept - marital2_1 - marital2_2 - marital2_3 - marital2_4 - marital2_5
+NOTE: The data set WORK.REG1 has 90 observations and 41 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
